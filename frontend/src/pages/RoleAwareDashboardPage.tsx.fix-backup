@@ -1,0 +1,9 @@
+import { getAccountRole } from "../utils/accountRole";
+import BuyerDashboardPage from "./BuyerDashboardPage";
+import DashboardPage from "./DashboardPage";
+
+export default function RoleAwareDashboardPage() {
+  return getAccountRole() === "buyer"
+    ? <BuyerDashboardPage />
+    : <DashboardPage />;
+}

@@ -1,0 +1,635 @@
+
+@import "tailwindcss";
+
+/* =========================================
+   AGRISENSE — GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  --bg-canvas: #f5f8f4;
+  --bg-surface: #ffffff;
+  --bg-soft: #edf5ee;
+  --bg-muted: #f7faf7;
+
+  --primary: #14532d;
+  --primary-hover: #104323;
+  --secondary: #27834a;
+  --secondary-hover: #1d6b3a;
+  --accent: #a3d65c;
+  --harvest: #d9a441;
+  --sky: #3985c8;
+
+  --text-main: #1e3025;
+  --text-muted: #718078;
+  --border-subtle: #e1eae2;
+
+  --success: #23834d;
+  --danger: #c94c4c;
+  --warning: #b78324;
+
+  --shadow-card: 0 4px 18px rgba(20, 83, 45, 0.055);
+  --shadow-hover: 0 14px 32px rgba(20, 83, 45, 0.12);
+  --shadow-input: 0 2px 5px rgba(20, 83, 45, 0.045);
+  --shadow-float: 0 18px 45px rgba(20, 83, 45, 0.13);
+
+  --radius-card: 18px;
+  --radius-control: 11px;
+
+  --transition-fast: 180ms ease;
+  --transition-normal: 280ms ease;
+}
+
+/* =========================================
+   GLOBAL RESET
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+
+  background:
+    radial-gradient(
+      circle at 5% 0%,
+      rgba(163, 214, 92, 0.07),
+      transparent 28%
+    ),
+    var(--bg-canvas);
+
+  color: var(--text-main);
+
+  font-family:
+    Inter,
+    "Segoe UI",
+    Roboto,
+    Arial,
+    sans-serif;
+
+  font-size: 14px;
+  line-height: 1.65;
+
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+a {
+  color: var(--primary);
+  text-decoration: none;
+  transition: color var(--transition-fast);
+}
+
+a:hover {
+  color: var(--secondary);
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+::selection {
+  background: #d6edcf;
+  color: var(--primary);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(39, 131, 74, 0.28);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SCROLLBARS
+========================================= */
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c7d7c9;
+  border-radius: 20px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #8eae96;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.clay-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-card);
+
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    transform var(--transition-normal);
+}
+
+.clay-card-hover:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+  border-color: #b8d6bd;
+}
+
+.clay-card-flat {
+  background: var(--bg-soft);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+
+/* General card hover enhancement */
+[class*="rounded-"][class*="shadow"] {
+  transition:
+    transform var(--transition-normal),
+    box-shadow var(--transition-normal),
+    border-color var(--transition-normal);
+}
+
+[class*="rounded-"][class*="shadow"]:hover {
+  border-color: rgba(39, 131, 74, 0.16);
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.clay-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+
+  min-height: 42px;
+  padding: 0.7rem 1.3rem;
+
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+
+  background: linear-gradient(135deg, #14532d, #27834a);
+  color: #ffffff;
+
+  font-size: 0.9rem;
+  font-weight: 650;
+
+  box-shadow: 0 4px 10px rgba(20, 83, 45, 0.13);
+
+  transition:
+    background var(--transition-normal),
+    transform var(--transition-fast),
+    box-shadow var(--transition-normal);
+}
+
+.clay-button:hover {
+  background: linear-gradient(135deg, #104323, #1d6b3a);
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(20, 83, 45, 0.2);
+}
+
+.clay-button:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.clay-button-secondary {
+  background: linear-gradient(135deg, #27834a, #48a65e);
+  color: #ffffff;
+}
+
+.clay-button-secondary:hover {
+  background: #1d6b3a;
+  color: #ffffff;
+}
+
+.clay-button-outline {
+  background: #ffffff;
+  color: var(--primary);
+  border: 1px solid var(--border-subtle);
+  box-shadow: none;
+}
+
+.clay-button-outline:hover {
+  background: var(--bg-soft);
+  border-color: #b8d1be;
+  color: var(--primary);
+}
+
+/* =========================================
+   FORM CONTROLS
+========================================= */
+
+.clay-input {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.75rem 0.95rem;
+
+  background: #ffffff;
+  color: var(--text-main);
+
+  border: 1px solid #dce5de;
+  border-radius: var(--radius-control);
+
+  outline: none;
+  box-shadow: var(--shadow-input);
+
+  transition:
+    border-color var(--transition-normal),
+    box-shadow var(--transition-normal),
+    background var(--transition-normal);
+}
+
+.clay-input::placeholder {
+  color: #9aa79f;
+}
+
+.clay-input:focus {
+  border-color: var(--secondary);
+  box-shadow: 0 0 0 4px rgba(39, 131, 74, 0.1);
+  background: #ffffff;
+}
+
+input,
+select,
+textarea {
+  max-width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+/* =========================================
+   STATUS BADGES
+========================================= */
+
+.clay-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+
+  padding: 0.3rem 0.7rem;
+
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.clay-badge-optimal {
+  background: #e5f3e9;
+  color: #174d35;
+}
+
+.clay-badge-low {
+  background: #fcebe8;
+  color: #a53d32;
+}
+
+.clay-badge-high {
+  background: #fff4d9;
+  color: #916515;
+}
+
+.clay-badge-sufficient {
+  background: #e7f0fa;
+  color: #285f91;
+}
+
+/* =========================================
+   PAGE LAYOUT
+========================================= */
+
+.page-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px;
+}
+
+.section-title {
+  color: var(--text-main);
+  font-size: 1.25rem;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+.muted-text {
+  color: var(--text-muted);
+}
+
+/* =========================================
+   ANIMATION SYSTEM
+========================================= */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideRight {
+  from {
+    opacity: 0;
+    transform: translateX(-15px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes pulseSoft {
+  0%, 100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.72;
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+
+  to {
+    background-position: -200% 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Reusable animation classes */
+
+.animate-fade-in {
+  animation: fadeIn 500ms ease both;
+}
+
+.animate-slide-up {
+  animation: slideUp 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-slide-down {
+  animation: slideDown 450ms ease both;
+}
+
+.animate-slide-right {
+  animation: slideRight 500ms ease both;
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-pulse-soft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+}
+
+.animate-spin {
+  animation: spin 1s linear infinite;
+}
+
+/* Staggered entrance for repeated cards */
+
+.stagger-children > * {
+  animation: slideUp 550ms ease both;
+}
+
+.stagger-children > *:nth-child(1) {
+  animation-delay: 50ms;
+}
+
+.stagger-children > *:nth-child(2) {
+  animation-delay: 100ms;
+}
+
+.stagger-children > *:nth-child(3) {
+  animation-delay: 150ms;
+}
+
+.stagger-children > *:nth-child(4) {
+  animation-delay: 200ms;
+}
+
+.stagger-children > *:nth-child(5) {
+  animation-delay: 250ms;
+}
+
+.stagger-children > *:nth-child(6) {
+  animation-delay: 300ms;
+}
+
+/* =========================================
+   LOADING SKELETON
+========================================= */
+
+.skeleton {
+  background: linear-gradient(
+    90deg,
+    #edf2ed 25%,
+    #f8fbf8 50%,
+    #edf2ed 75%
+  );
+
+  background-size: 200% 100%;
+  animation: shimmer 1.6s infinite linear;
+  border-radius: 9px;
+}
+
+/* =========================================
+   TABLES
+========================================= */
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+thead th {
+  background: #f5f8f5;
+  color: #65766a;
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+}
+
+th,
+td {
+  padding: 13px 15px;
+  text-align: left;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+tbody tr {
+  transition: background var(--transition-fast);
+}
+
+tbody tr:hover {
+  background: #f6faf6;
+}
+
+/* =========================================
+   LINKS AND ICON INTERACTIONS
+========================================= */
+
+a,
+button,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button svg,
+a svg {
+  transition: transform var(--transition-fast);
+}
+
+button:hover svg,
+a:hover svg {
+  transform: translateY(-1px);
+}
+
+/* =========================================
+   PAGE ENTRANCE
+========================================= */
+
+main {
+  animation: fadeIn 350ms ease both;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1024px) {
+  .page-container {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    font-size: 13.5px;
+  }
+
+  .page-container {
+    padding: 18px 14px;
+  }
+
+  .section-title {
+    font-size: 1.12rem;
+  }
+
+  th,
+  td {
+    padding: 10px;
+  }
+
+  .clay-card {
+    border-radius: 15px;
+  }
+}
+
+@media (max-width: 480px) {
+  .page-container {
+    padding: 14px 11px;
+  }
+
+  .clay-button {
+    padding: 0.65rem 1rem;
+  }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

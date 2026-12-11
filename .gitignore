@@ -1,0 +1,37 @@
+# Backups & temp folders
+.kenya-backup/
+.backend-marketplace-backup-*/
+.buyer-rebuild-backup-*/
+rebuild-backup-*/
+*.backup
+*-backup-*/
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+db.sqlite3
+
+# Node
+node_modules/
+dist/
+build/
+
+# Env / secrets
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Audit / scratch files
+audit-marketplace-backend.sh
+backend-marketplace-audit.txt
+agrisense-reconstruction-source.txt
+collect-agrisense-files.sh
+rebuild-agrisense-all.sh
+rebuild-buyer-marketplace.sh
+repair-agrisense-marketplace-backend.sh

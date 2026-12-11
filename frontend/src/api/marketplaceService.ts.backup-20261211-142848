@@ -1,0 +1,86 @@
+import { api } from "./client";
+
+export type MarketplaceCartItem = {
+  id: number;
+  title?: string;
+  name?: string;
+  price?: number | string;
+  price_per_unit?: number | string;
+  quantity: number;
+  unit?: string;
+};
+
+export type MarketplaceOrderPayload = {
+  items: {
+    listing_id: number;
+    quantity: number;
+  }[];
+  shipping_address: string;
+};
+
+export const MARKETPLACE_CART_KEY = "agrisense_marketplace_cart";
+
+export const marketplaceService = {
+  async getListings(params: Record<string, unknown> = {}) {
+    const response = await api.get("/marketplace/", { params });
+    return response.data;
+  },
+
+  async getMyOrders() {
+    const response = await api.get("/orders/marketplace/");
+    return response.data;
+  },
+
+  async createOrder(payload: MarketplaceOrderPayload) {
+    const response = await api.post(
+      "/orders/marketplace/",
+      payload
+    );
+    return response.data;
+  },
+};
+
+export function getMarketplaceCart(): MarketplaceCartItem[] {
+  try {
+    return JSON.parse(
+      localStorage.getItem(MARKETPLACE_CART_KEY) || "[]"
+    );
+  } catch {
+    return [];
+  }
+}
+
+export function saveMarketplaceCart(
+  cart: MarketplaceCartItem[]
+) {
+  localStorage.setItem(
+    MARKETPLACE_CART_KEY,
+    JSON.stringify(cart)
+  );
+}
+
+export function addMarketplaceItem(
+  listing: MarketplaceCartItem
+) {
+  const cart = getMarketplaceCart();
+
+  const existing = cart.find(
+    (item) => item.id === listing.id
+  );
+
+  if (existing) {
+    existing.quantity += 1;
+  } else {
+    cart.push({
+      ...listing,
+      quantity: 1,
+    });
+  }
+
+  saveMarketplaceCart(cart);
+  return cart;
+}
+
+export function clearMarketplaceCart() {
+  localStorage.removeItem(MARKETPLACE_CART_KEY);
+}

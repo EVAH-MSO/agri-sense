@@ -1,0 +1,115 @@
+Operations to perform:
+  Target specific migration: 0003_alter_marketplaceorder_options_and_more, from orders
+Running pre-migrate handlers for application admin
+Running pre-migrate handlers for application auth
+Running pre-migrate handlers for application contenttypes
+Running pre-migrate handlers for application sessions
+Running pre-migrate handlers for application rest_framework_simplejwt
+Running pre-migrate handlers for application django_q
+Running pre-migrate handlers for application accounts
+Running pre-migrate handlers for application farms
+Running pre-migrate handlers for application crops
+Running pre-migrate handlers for application weather
+Running pre-migrate handlers for application recommendations
+Running pre-migrate handlers for application inventory
+Running pre-migrate handlers for application orders
+Running pre-migrate handlers for application schemes
+Running pre-migrate handlers for application admin_panel
+Running pre-migrate handlers for application reports
+Running pre-migrate handlers for application disease
+Running pre-migrate handlers for application marketplace
+Running migrations:
+  Applying orders.0003_alter_marketplaceorder_options_and_more...Traceback (most recent call last):
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 354, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+sqlite3.OperationalError: no such column: ""payment_method""
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "A:\agrisense\backend\manage.py", line 22, in <module>
+    main()
+    ~~~~^^
+  File "A:\agrisense\backend\manage.py", line 18, in main
+    execute_from_command_line(sys.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\__init__.py", line 442, in execute_from_command_line
+    utility.execute()
+    ~~~~~~~~~~~~~~~^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\__init__.py", line 436, in execute
+    self.fetch_command(subcommand).run_from_argv(self.argv)
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\base.py", line 413, in run_from_argv
+    self.execute(*args, **cmd_options)
+    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\base.py", line 459, in execute
+    output = self.handle(*args, **options)
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\base.py", line 107, in wrapper
+    res = handle_func(*args, **kwargs)
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\core\management\commands\migrate.py", line 357, in handle
+    post_migrate_state = executor.migrate(
+        targets,
+    ...<3 lines>...
+        fake_initial=fake_initial,
+    )
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\migrations\executor.py", line 135, in migrate
+    state = self._migrate_all_forwards(
+        state, plan, full_plan, fake=fake, fake_initial=fake_initial
+    )
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\migrations\executor.py", line 167, in _migrate_all_forwards
+    state = self.apply_migration(
+        state, migration, fake=fake, fake_initial=fake_initial
+    )
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\migrations\executor.py", line 255, in apply_migration
+    state = migration.apply(state, schema_editor)
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\migrations\migration.py", line 132, in apply
+    operation.database_forwards(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        self.app_label, schema_editor, old_state, project_state
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\migrations\operations\fields.py", line 174, in database_forwards
+    schema_editor.remove_field(
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        from_model, from_model._meta.get_field(self.name)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\sqlite3\schema.py", line 340, in remove_field
+    super().remove_field(model, field)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\base\schema.py", line 822, in remove_field
+    self.execute(sql)
+    ~~~~~~~~~~~~^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\base\schema.py", line 202, in execute
+    cursor.execute(sql, params)
+    ~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 122, in execute
+    return super().execute(sql, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 79, in execute
+    return self._execute_with_wrappers(
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+        sql, params, many=False, executor=self._execute
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 92, in _execute_with_wrappers
+    return executor(sql, params, many, context)
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 100, in _execute
+    with self.db.wrap_database_errors:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\utils.py", line 91, in __exit__
+    raise dj_exc_value.with_traceback(traceback) from exc_value
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\utils.py", line 105, in _execute
+    return self.cursor.execute(sql, params)
+           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+  File "A:\agrisense\backend\venv\Lib\site-packages\django\db\backends\sqlite3\base.py", line 354, in execute
+    return super().execute(query, params)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
+django.db.utils.OperationalError: no such column: ""payment_method""
