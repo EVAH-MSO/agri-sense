@@ -34,10 +34,10 @@ interface Listing {
   unit: string;
   price_per_unit: number;
   location: string;
-  description?: string;
-  contact_phone?: string;
+  description?: string | null;
+  contact_phone?: string | null;
   seller_name?: string;
-  image_url?: string;
+  image_url?: string | null;
   status?: string;
 }
 
@@ -145,9 +145,7 @@ export const MarketplacePage: React.FC = () => {
       }),
   });
 
-  const listings: Listing[] = Array.isArray(listingsData)
-    ? listingsData
-    : listingsData?.results || [];
+  const listings: Listing[] = listingsData ?? [];
 
   // Create a farmer listing.
   const createMutation = useMutation({
@@ -469,7 +467,7 @@ export const MarketplacePage: React.FC = () => {
               <div className="relative h-48 bg-[#E5F0E7]">
                 <img
                   src={getCleanImageUrl(
-                    listing.image_url,
+                    listing.image_url ?? undefined,
                     listing.crop_name || listing.title,
                   )}
                   alt={listing.title}
@@ -828,7 +826,7 @@ export const MarketplacePage: React.FC = () => {
                     >
                       <img
                         src={getCleanImageUrl(
-                          item.image_url,
+                          item.image_url ?? undefined,
                           item.crop_name || item.title,
                         )}
                         alt={item.title}
