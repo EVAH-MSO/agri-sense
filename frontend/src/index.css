@@ -1,53 +1,82 @@
 
 @import "tailwindcss";
 
-/* =========================================
-   AGRISENSE — GLOBAL DESIGN SYSTEM
-========================================= */
+/* =========================================================
+   AGRISENSE — GLOBAL PROFESSIONAL DESIGN SYSTEM
+   Forest Green | Sage | Ivory | Harvest Gold
+========================================================= */
+
+/* =========================================================
+   1. GLOBAL DESIGN TOKENS
+========================================================= */
 
 :root {
-  --bg-canvas: #f5f8f4;
+  color-scheme: light;
+
+  --bg-canvas: #f5f7f3;
   --bg-surface: #ffffff;
-  --bg-soft: #edf5ee;
-  --bg-muted: #f7faf7;
+  --bg-soft: #edf4ec;
+  --bg-muted: #f8faf7;
 
-  --primary: #14532d;
-  --primary-hover: #104323;
-  --secondary: #27834a;
-  --secondary-hover: #1d6b3a;
-  --accent: #a3d65c;
-  --harvest: #d9a441;
-  --sky: #3985c8;
+  --primary: #205c3b;
+  --primary-dark: #16452d;
+  --primary-hover: #174b31;
+  --primary-soft: #e8f2eb;
 
-  --text-main: #1e3025;
-  --text-muted: #718078;
-  --border-subtle: #e1eae2;
+  --secondary: #668b65;
+  --secondary-hover: #4d7954;
+  --accent: #a8c875;
 
-  --success: #23834d;
-  --danger: #c94c4c;
-  --warning: #b78324;
+  --harvest: #d6a64b;
+  --harvest-soft: #fbf3df;
 
-  --shadow-card: 0 4px 18px rgba(20, 83, 45, 0.055);
-  --shadow-hover: 0 14px 32px rgba(20, 83, 45, 0.12);
-  --shadow-input: 0 2px 5px rgba(20, 83, 45, 0.045);
-  --shadow-float: 0 18px 45px rgba(20, 83, 45, 0.13);
+  --sky: #3979a8;
+  --sky-soft: #edf5fb;
 
-  --radius-card: 18px;
+  --text-main: #24372b;
+  --text-secondary: #58695d;
+  --text-muted: #829087;
+  --text-light: #a1aaa3;
+
+  --border-subtle: #e3eae2;
+  --border-strong: #d3dfd2;
+
+  --success: #27834e;
+  --success-soft: #e9f5ed;
+
+  --danger: #c34e49;
+  --danger-soft: #fceeed;
+
+  --warning: #b78128;
+  --warning-soft: #fff5df;
+
+  --shadow-card: 0 3px 14px rgba(32, 60, 39, 0.05);
+  --shadow-hover: 0 12px 30px rgba(32, 60, 39, 0.10);
+  --shadow-input: 0 2px 5px rgba(32, 60, 39, 0.04);
+  --shadow-float: 0 18px 45px rgba(32, 60, 39, 0.13);
+
+  --radius-sm: 9px;
   --radius-control: 11px;
+  --radius-card: 18px;
+  --radius-lg: 22px;
+  --radius-xl: 26px;
 
   --transition-fast: 180ms ease;
-  --transition-normal: 280ms ease;
+  --transition-normal: 260ms ease;
 }
 
-/* =========================================
-   GLOBAL RESET
-========================================= */
+/* =========================================================
+   2. GLOBAL RESET
+========================================================= */
 
-* {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
 }
 
 html {
+  min-width: 320px;
   scroll-behavior: smooth;
   scroll-padding-top: 90px;
 }
@@ -60,8 +89,13 @@ body {
   background:
     radial-gradient(
       circle at 5% 0%,
-      rgba(163, 214, 92, 0.07),
-      transparent 28%
+      rgba(168, 200, 117, 0.075),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 100% 100%,
+      rgba(214, 166, 75, 0.04),
+      transparent 32%
     ),
     var(--bg-canvas);
 
@@ -104,7 +138,7 @@ a {
 }
 
 a:hover {
-  color: var(--secondary);
+  color: var(--secondary-hover);
 }
 
 img {
@@ -113,18 +147,28 @@ img {
 }
 
 ::selection {
-  background: #d6edcf;
-  color: var(--primary);
+  background: #dcebd5;
+  color: var(--primary-dark);
 }
 
+/* =========================================================
+   3. ACCESSIBILITY
+========================================================= */
+
 :focus-visible {
-  outline: 3px solid rgba(39, 131, 74, 0.28);
+  outline: 3px solid rgba(76, 146, 87, 0.35);
   outline-offset: 3px;
 }
 
-/* =========================================
-   SCROLLBARS
-========================================= */
+button,
+a,
+[role="button"] {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================================
+   4. SCROLLBARS
+========================================================= */
 
 ::-webkit-scrollbar {
   width: 8px;
@@ -136,17 +180,17 @@ img {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #c7d7c9;
+  background: #cbd8ca;
   border-radius: 20px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #8eae96;
+  background: #91aa91;
 }
 
-/* =========================================
-   CARDS
-========================================= */
+/* =========================================================
+   5. CARDS
+========================================================= */
 
 .clay-card {
   background: var(--bg-surface);
@@ -161,9 +205,9 @@ img {
 }
 
 .clay-card-hover:hover {
-  transform: translateY(-5px);
+  transform: translateY(-4px);
+  border-color: #c5d8c3;
   box-shadow: var(--shadow-hover);
-  border-color: #b8d6bd;
 }
 
 .clay-card-flat {
@@ -173,41 +217,34 @@ img {
   box-shadow: none;
 }
 
-/* General card hover enhancement */
-[class*="rounded-"][class*="shadow"] {
-  transition:
-    transform var(--transition-normal),
-    box-shadow var(--transition-normal),
-    border-color var(--transition-normal);
-}
-
-[class*="rounded-"][class*="shadow"]:hover {
-  border-color: rgba(39, 131, 74, 0.16);
-}
-
-/* =========================================
-   BUTTONS
-========================================= */
+/* =========================================================
+   6. BUTTONS
+========================================================= */
 
 .clay-button {
   display: inline-flex;
+  min-height: 42px;
   align-items: center;
   justify-content: center;
   gap: 0.55rem;
 
-  min-height: 42px;
   padding: 0.7rem 1.3rem;
 
   border: 1px solid transparent;
   border-radius: var(--radius-control);
 
-  background: linear-gradient(135deg, #14532d, #27834a);
+  background: linear-gradient(
+    135deg,
+    #205c3b,
+    #32804d
+  );
+
   color: #ffffff;
 
   font-size: 0.9rem;
   font-weight: 650;
 
-  box-shadow: 0 4px 10px rgba(20, 83, 45, 0.13);
+  box-shadow: 0 4px 10px rgba(32, 92, 59, 0.14);
 
   transition:
     background var(--transition-normal),
@@ -216,10 +253,15 @@ img {
 }
 
 .clay-button:hover {
-  background: linear-gradient(135deg, #104323, #1d6b3a);
+  background: linear-gradient(
+    135deg,
+    #16452d,
+    #246b40
+  );
+
   color: #ffffff;
   transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(20, 83, 45, 0.2);
+  box-shadow: 0 8px 18px rgba(32, 92, 59, 0.2);
 }
 
 .clay-button:active {
@@ -227,31 +269,36 @@ img {
 }
 
 .clay-button-secondary {
-  background: linear-gradient(135deg, #27834a, #48a65e);
+  background: linear-gradient(
+    135deg,
+    #668b65,
+    #82a875
+  );
+
   color: #ffffff;
 }
 
 .clay-button-secondary:hover {
-  background: #1d6b3a;
+  background: #4d7954;
   color: #ffffff;
 }
 
 .clay-button-outline {
   background: #ffffff;
   color: var(--primary);
-  border: 1px solid var(--border-subtle);
+  border: 1px solid var(--border-strong);
   box-shadow: none;
 }
 
 .clay-button-outline:hover {
   background: var(--bg-soft);
   border-color: #b8d1be;
-  color: var(--primary);
+  color: var(--primary-dark);
 }
 
-/* =========================================
-   FORM CONTROLS
-========================================= */
+/* =========================================================
+   7. FORM CONTROLS
+========================================================= */
 
 .clay-input {
   width: 100%;
@@ -261,7 +308,7 @@ img {
   background: #ffffff;
   color: var(--text-main);
 
-  border: 1px solid #dce5de;
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-control);
 
   outline: none;
@@ -274,12 +321,12 @@ img {
 }
 
 .clay-input::placeholder {
-  color: #9aa79f;
+  color: var(--text-light);
 }
 
 .clay-input:focus {
   border-color: var(--secondary);
-  box-shadow: 0 0 0 4px rgba(39, 131, 74, 0.1);
+  box-shadow: 0 0 0 4px rgba(102, 139, 101, 0.13);
   background: #ffffff;
 }
 
@@ -289,50 +336,65 @@ textarea {
   max-width: 100%;
 }
 
+input,
+select,
+textarea {
+  accent-color: var(--primary);
+}
+
 textarea {
   resize: vertical;
 }
 
-/* =========================================
-   STATUS BADGES
-========================================= */
+input:disabled,
+select:disabled,
+textarea:disabled {
+  background: #f2f5f1;
+  color: var(--text-muted);
+  cursor: not-allowed;
+}
+
+/* =========================================================
+   8. STATUS BADGES
+========================================================= */
 
 .clay-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
 
-  padding: 0.3rem 0.7rem;
+  padding: 0.3rem 0.75rem;
 
   border-radius: 999px;
+
   font-size: 0.75rem;
   font-weight: 650;
-  line-height: 1.4;
+  line-height: 1.5;
 }
 
 .clay-badge-optimal {
-  background: #e5f3e9;
-  color: #174d35;
+  background: var(--success-soft);
+  color: #20613c;
 }
 
 .clay-badge-low {
-  background: #fcebe8;
+  background: var(--danger-soft);
   color: #a53d32;
 }
 
 .clay-badge-high {
-  background: #fff4d9;
+  background: var(--warning-soft);
   color: #916515;
 }
 
 .clay-badge-sufficient {
-  background: #e7f0fa;
+  background: var(--sky-soft);
   color: #285f91;
 }
 
-/* =========================================
-   PAGE LAYOUT
-========================================= */
+/* =========================================================
+   9. PAGE LAYOUT
+========================================================= */
 
 .page-container {
   width: 100%;
@@ -352,9 +414,9 @@ textarea {
   color: var(--text-muted);
 }
 
-/* =========================================
-   ANIMATION SYSTEM
-========================================= */
+/* =========================================================
+   10. ANIMATION SYSTEM
+========================================================= */
 
 @keyframes fadeIn {
   from {
@@ -441,19 +503,19 @@ textarea {
 /* Reusable animation classes */
 
 .animate-fade-in {
-  animation: fadeIn 500ms ease both;
+  animation: fadeIn 450ms ease both;
 }
 
 .animate-slide-up {
-  animation: slideUp 550ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation: slideUp 500ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 .animate-slide-down {
-  animation: slideDown 450ms ease both;
+  animation: slideDown 400ms ease both;
 }
 
 .animate-slide-right {
-  animation: slideRight 500ms ease both;
+  animation: slideRight 450ms ease both;
 }
 
 .animate-float {
@@ -468,10 +530,10 @@ textarea {
   animation: spin 1s linear infinite;
 }
 
-/* Staggered entrance for repeated cards */
+/* Staggered entrance */
 
 .stagger-children > * {
-  animation: slideUp 550ms ease both;
+  animation: slideUp 500ms ease both;
 }
 
 .stagger-children > *:nth-child(1) {
@@ -498,9 +560,9 @@ textarea {
   animation-delay: 300ms;
 }
 
-/* =========================================
-   LOADING SKELETON
-========================================= */
+/* =========================================================
+   11. LOADING SKELETON
+========================================================= */
 
 .skeleton {
   background: linear-gradient(
@@ -512,12 +574,12 @@ textarea {
 
   background-size: 200% 100%;
   animation: shimmer 1.6s infinite linear;
-  border-radius: 9px;
+  border-radius: var(--radius-sm);
 }
 
-/* =========================================
-   TABLES
-========================================= */
+/* =========================================================
+   12. TABLES
+========================================================= */
 
 table {
   width: 100%;
@@ -525,19 +587,19 @@ table {
 }
 
 thead th {
-  background: #f5f8f5;
-  color: #65766a;
+  background: #f3f7f2;
+  color: #526657;
   font-size: 0.76rem;
   font-weight: 700;
-  letter-spacing: 0.045em;
+  letter-spacing: 0.035em;
   text-transform: uppercase;
 }
 
 th,
 td {
   padding: 13px 15px;
-  text-align: left;
   border-bottom: 1px solid var(--border-subtle);
+  text-align: left;
 }
 
 tbody tr {
@@ -545,18 +607,16 @@ tbody tr {
 }
 
 tbody tr:hover {
-  background: #f6faf6;
+  background: #f7faf6;
 }
 
-/* =========================================
-   LINKS AND ICON INTERACTIONS
-========================================= */
-
-a,
-button,
-[role="button"] {
-  -webkit-tap-highlight-color: transparent;
+tbody tr:last-child td {
+  border-bottom: none;
 }
+
+/* =========================================================
+   13. LINKS AND ICON INTERACTIONS
+========================================================= */
 
 button svg,
 a svg {
@@ -568,17 +628,9 @@ a:hover svg {
   transform: translateY(-1px);
 }
 
-/* =========================================
-   PAGE ENTRANCE
-========================================= */
-
-main {
-  animation: fadeIn 350ms ease both;
-}
-
-/* =========================================
-   RESPONSIVE DESIGN
-========================================= */
+/* =========================================================
+   14. RESPONSIVE DESIGN
+========================================================= */
 
 @media (max-width: 1024px) {
   .page-container {
@@ -619,9 +671,9 @@ main {
   }
 }
 
-/* =========================================
-   ACCESSIBILITY
-========================================= */
+/* =========================================================
+   15. REDUCED MOTION
+========================================================= */
 
 @media (prefers-reduced-motion: reduce) {
   *,
