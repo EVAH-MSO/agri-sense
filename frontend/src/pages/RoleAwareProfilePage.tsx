@@ -1,5 +1,7 @@
-import * as ProfilePageModule from "./ProfilePage";
-const ProfilePage: any = (ProfilePageModule as any).default || (ProfilePageModule as any).ProfilePage || (ProfilePageModule as any).Profile || Object.values(ProfilePageModule as any).find((value: any) => typeof value === "function");
+import { getAccountRole } from "../utils/accountRole";
+import { ProfilePage } from "./ProfilePage";
+import BuyerProfilePage from "./BuyerProfilePage";
+
 export default function RoleAwareProfilePage() {
   return getAccountRole() === "buyer"
     ? <BuyerProfilePage />

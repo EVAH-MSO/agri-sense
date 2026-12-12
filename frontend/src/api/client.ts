@@ -83,3 +83,7 @@ apiClient.interceptors.response.use(
     return Promise.reject(error);
   }
 );
+
+// Compatibility exports for existing pages
+export const api = apiClient;
+export default apiClient;
