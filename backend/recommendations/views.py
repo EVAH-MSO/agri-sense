@@ -5,12 +5,13 @@ from rest_framework import status, permissions
 from django.conf import settings
 from farms.models import SoilData
 from .services import evaluate_crop_recommendation
+from accounts.permissions import IsAgricultureUser
 from weather.services import get_parcel_weather
 
 ML_ENGINE_URL = getattr(settings, 'ML_ENGINE_URL', 'http://127.0.0.1:8500')
 
 class RecommendationAPIView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAgricultureUser]
 
     def get(self, request, soil_id=None):
         if not soil_id:
@@ -25,8 +26,11 @@ class RecommendationAPIView(APIView):
             return Response({'error': 'Soil data record not found'}, status=status.HTTP_404_NOT_FOUND)
 
         # Check permissions
-        if request.user.role == 'farmer' and soil_data.land.owner != request.user:
-            return Response({'error': 'Permission denied'}, status=status.HTTP_403_FORBIDDEN)
+        if request.user.role == "farmer" and soil_data.land.owner != request.user:
+            return Response(
+                {"error": "Permission denied"},
+                status=status.HTTP_403_FORBIDDEN
+            )
 
         # Fetch live weather context for recommendation tuning
         weather = get_parcel_weather(soil_data.land.latitude, soil_data.land.longitude)

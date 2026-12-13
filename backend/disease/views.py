@@ -7,11 +7,12 @@ from django.conf import settings
 from .models import DiseaseDiagnosis
 from .serializers import DiseaseDiagnosisSerializer
 from farms.models import Land
+from accounts.permissions import IsAgricultureUser
 
 ML_ENGINE_URL = getattr(settings, 'ML_ENGINE_URL', 'http://127.0.0.1:8500')
 
 class DiagnoseLeafView(APIView):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAgricultureUser]
     parser_classes = [MultiPartParser, FormParser]
 
     def post(self, request, *args, **kwargs):
@@ -74,7 +75,7 @@ class DiagnoseLeafView(APIView):
 
 
 class DiseaseHistoryViewSet(viewsets.ReadOnlyModelViewSet):
-    permission_classes = [permissions.IsAuthenticated]
+    permission_classes = [IsAgricultureUser]
     serializer_class = DiseaseDiagnosisSerializer
 
     def get_queryset(self):

@@ -59,9 +59,22 @@ def place_order_atomic(user, items_data: list, shipping_address: str) -> Order:
             product_id = item.get("product_id")
 
             try:
-                quantity = int(item.get("quantity", 1))
-            except (TypeError, ValueError):
-                raise ValidationError("Store product quantity must be a whole number.")
+                raw_quantity = Decimal(str(item.get("quantity", 1)))
+
+                if (
+                    not raw_quantity.is_finite()
+                    or raw_quantity != raw_quantity.to_integral_value()
+                ):
+                    raise ValidationError(
+                        "Store product quantity must be a whole number."
+                    )
+
+                quantity = int(raw_quantity)
+
+            except (TypeError, ValueError, ArithmeticError):
+                raise ValidationError(
+                    "Store product quantity must be a whole number."
+                )
 
             if quantity <= 0:
                 raise ValidationError("Quantity must be greater than zero.")

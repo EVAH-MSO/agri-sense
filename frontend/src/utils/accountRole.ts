@@ -1,13 +1,36 @@
-export type AccountRole = "buyer" | "farmer" | "admin";
+export type AccountRole =
+  | "admin"
+  | "manager"
+  | "agronomist"
+  | "farmer"
+  | "buyer";
 
 export function normalizeAccountRole(user: any): AccountRole {
-  const role = String(
+  const rawRole = String(
     user?.role || user?.user_type || user?.account_type || "farmer"
-  ).toLowerCase();
+  ).toLowerCase().trim();
 
-  if (role.includes("admin")) return "admin";
-  if (role.includes("buyer") || role.includes("customer")) return "buyer";
+  if (rawRole.includes("admin")) return "admin";
+  if (rawRole.includes("manager")) return "manager";
+  if (rawRole.includes("agronomist")) return "agronomist";
+  if (rawRole.includes("buyer") || rawRole.includes("customer")) return "buyer";
+
   return "farmer";
+}
+
+export function getDashboardPathForRole(role: unknown): string {
+  switch (String(role || "").toLowerCase().trim()) {
+    case "admin":
+      return "/admin-panel";
+    case "manager":
+      return "/manager-dashboard";
+    case "agronomist":
+      return "/agronomist-dashboard";
+    case "buyer":
+      return "/buyer-dashboard";
+    default:
+      return "/dashboard";
+  }
 }
 
 export function saveAccountUser(user: any, selectedRole?: AccountRole) {

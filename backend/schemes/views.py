@@ -2,7 +2,7 @@ from rest_framework import viewsets, permissions, status
 from rest_framework.response import Response
 from .models import Scheme
 from .serializers import SchemeSerializer
-from accounts.permissions import IsManagerRole
+from accounts.permissions import IsManagerRole, IsAgricultureUser
 
 class SchemeViewSet(viewsets.ModelViewSet):
     serializer_class = SchemeSerializer
@@ -10,7 +10,7 @@ class SchemeViewSet(viewsets.ModelViewSet):
     def get_permissions(self):
         if self.action in ['create', 'update', 'partial_update', 'destroy']:
             return [IsManagerRole()]
-        return [permissions.IsAuthenticated()]
+        return [IsAgricultureUser()]
 
     def get_queryset(self):
         queryset = Scheme.objects.filter(is_deleted=False)
