@@ -62,11 +62,11 @@ export function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
-            {/* PUBLIC ROUTES */}
+            {/* PUBLIC PAGES */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
-            {/* AUTHENTICATED APPLICATION */}
+            {/* ALL AUTHENTICATED USERS */}
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
                 {/* ADMIN */}
@@ -87,7 +87,7 @@ export function App() {
                   <Route path="/manager/orders" element={<OrdersPage />} />
                 </Route>
 
-                {/* AGRONOMIST */}
+                {/* AGRONOMIST DASHBOARD */}
                 <Route
                   element={<ProtectedRoute allowedRoles={["agronomist"]} />}
                 >
@@ -95,46 +95,22 @@ export function App() {
                     path="/agronomist-dashboard"
                     element={<AgronomistDashboardPage />}
                   />
-                  <Route path="/farms" element={<FarmsPage />} />
-                  <Route
-                    path="/quick-recommendation"
-                    element={<QuickRecommendationPage />}
-                  />
-                  <Route
-                    path="/disease-detection"
-                    element={<DiseaseDetectionPage />}
-                  />
-                  <Route path="/report/:soilId" element={<SoilReportPage />} />
-                  <Route
-                    path="/recommendations/:soilId"
-                    element={<RecommendationPage />}
-                  />
                 </Route>
 
-                {/* FARMER */}
+                {/* FARMER DASHBOARD AND FARMER-ONLY FEATURES */}
                 <Route element={<ProtectedRoute allowedRoles={["farmer"]} />}>
                   <Route path="/dashboard" element={<DashboardPage />} />
-                  <Route path="/farms" element={<FarmsPage />} />
-                  <Route
-                    path="/quick-recommendation"
-                    element={<QuickRecommendationPage />}
-                  />
-                  <Route
-                    path="/disease-detection"
-                    element={<DiseaseDetectionPage />}
-                  />
-                  <Route path="/report/:soilId" element={<SoilReportPage />} />
-                  <Route
-                    path="/recommendations/:soilId"
-                    element={<RecommendationPage />}
-                  />
+
+                  {/* Farmer Agri Store */}
+                  <Route path="/store" element={<StorePage />} />
+                  <Route path="/checkout" element={<CheckoutPage />} />
+
+                  {/* Farmer marketplace management */}
                   <Route path="/my-listings" element={<MyListingsPage />} />
                   <Route
                     path="/marketplace-sales"
                     element={<MarketplaceSalesPage />}
                   />
-                  <Route path="/store" element={<StorePage />} />
-                  <Route path="/checkout" element={<CheckoutPage />} />
                 </Route>
 
                 {/* BUYER */}
@@ -149,30 +125,41 @@ export function App() {
                   />
                 </Route>
 
-                {/* SHARED AGRICULTURAL SCHEMES */}
+                {/* SHARED AGRICULTURAL FEATURES */}
                 <Route
                   element={
                     <ProtectedRoute allowedRoles={["farmer", "agronomist"]} />
                   }
                 >
+                  <Route path="/farms" element={<FarmsPage />} />
+
+                  <Route
+                    path="/quick-recommendation"
+                    element={<QuickRecommendationPage />}
+                  />
+
+                  <Route
+                    path="/disease-detection"
+                    element={<DiseaseDetectionPage />}
+                  />
+
+                  <Route path="/report/:soilId" element={<SoilReportPage />} />
+
+                  <Route
+                    path="/recommendations/:soilId"
+                    element={<RecommendationPage />}
+                  />
+
                   <Route path="/schemes" element={<SchemesPage />} />
                 </Route>
 
-                {/* SHARED MARKETPLACE BROWSING */}
+                {/* SHARED FARMER AND BUYER MARKETPLACE */}
                 <Route
                   element={
                     <ProtectedRoute allowedRoles={["farmer", "buyer"]} />
                   }
                 >
                   <Route path="/marketplace" element={<MarketplacePage />} />
-                </Route>
-
-                {/* SEPARATE ORDER HISTORIES */}
-                <Route
-                  element={
-                    <ProtectedRoute allowedRoles={["farmer", "buyer"]} />
-                  }
-                >
                   <Route path="/orders" element={<RoleAwareOrdersPage />} />
                 </Route>
 
