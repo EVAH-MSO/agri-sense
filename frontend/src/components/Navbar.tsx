@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { normalizeAccountRole } from "../utils/accountRole";
 
 import {
   Sprout,
@@ -43,7 +44,8 @@ export const Navbar: React.FC = () => {
   const profileRef = useRef<HTMLDivElement>(null);
   const notificationsRef = useRef<HTMLDivElement>(null);
 
-  const role = String(user?.role || "").toLowerCase();
+  // Use the same role normalization as ProtectedRoute.
+  const role = user ? normalizeAccountRole(user) : "farmer";
 
   const isBuyer = role === "buyer";
   const isAdmin = role === "admin";
@@ -52,16 +54,17 @@ export const Navbar: React.FC = () => {
   const isFarmer = role === "farmer";
 
   const dashboardPath =
-    role === "admin" ? "/admin-panel" :
-    role === "manager" ? "/manager-dashboard" :
-    role === "agronomist" ? "/agronomist-dashboard" :
-    role === "buyer" ? "/buyer-dashboard" :
-    "/dashboard";
+    role === "admin"
+      ? "/admin-panel"
+      : role === "manager"
+        ? "/manager-dashboard"
+        : role === "agronomist"
+          ? "/agronomist-dashboard"
+          : role === "buyer"
+            ? "/buyer-dashboard"
+            : "/dashboard";
 
-  const roleLabel = role
-    ? role.charAt(0).toUpperCase() + role.slice(1)
-    : "User";
-
+  const roleLabel = role.charAt(0).toUpperCase() + role.slice(1);
   const displayName = user?.username || user?.email || "My Account";
 
   const navLinks: NavItem[] = isAdmin
@@ -71,35 +74,79 @@ export const Navbar: React.FC = () => {
       ]
     : isManager
       ? [
-          { path: "/manager-dashboard", label: "Overview", icon: LayoutDashboard },
+          {
+            path: "/manager-dashboard",
+            label: "Overview",
+            icon: LayoutDashboard,
+          },
           { path: "/manager/inventory", label: "Inventory", icon: Package },
-          { path: "/manager/orders", label: "Store Orders", icon: ClipboardList },
+          {
+            path: "/manager/orders",
+            label: "Store Orders",
+            icon: ClipboardList,
+          },
           { path: "/profile", label: "My Profile", icon: UserIcon },
         ]
       : isAgronomist
         ? [
-            { path: "/agronomist-dashboard", label: "Overview", icon: LayoutDashboard },
+            {
+              path: "/agronomist-dashboard",
+              label: "Overview",
+              icon: LayoutDashboard,
+            },
             { path: "/farms", label: "Farm Records", icon: Map },
-            { path: "/quick-recommendation", label: "Crop Advisor", icon: Sprout },
-            { path: "/disease-detection", label: "Plant Health", icon: Activity },
+            {
+              path: "/quick-recommendation",
+              label: "Crop Advisor",
+              icon: Sprout,
+            },
+            {
+              path: "/disease-detection",
+              label: "Plant Health",
+              icon: Activity,
+            },
             { path: "/schemes", label: "Agricultural Schemes", icon: Landmark },
             { path: "/profile", label: "My Profile", icon: UserIcon },
           ]
         : isBuyer
           ? [
-              { path: "/buyer-dashboard", label: "Overview", icon: LayoutDashboard },
-              { path: "/marketplace", label: "Marketplace", icon: ShoppingBasket },
+              {
+                path: "/buyer-dashboard",
+                label: "Overview",
+                icon: LayoutDashboard,
+              },
+              {
+                path: "/marketplace",
+                label: "Marketplace",
+                icon: ShoppingBasket,
+              },
               { path: "/orders", label: "My Orders", icon: ClipboardList },
               { path: "/profile", label: "My Profile", icon: UserIcon },
             ]
           : [
               { path: "/dashboard", label: "Overview", icon: LayoutDashboard },
               { path: "/farms", label: "My Farms", icon: Map },
-              { path: "/quick-recommendation", label: "Crop Advisor", icon: Sprout },
-              { path: "/disease-detection", label: "Plant Health", icon: Activity },
-              { path: "/marketplace", label: "Marketplace", icon: ShoppingBasket },
+              {
+                path: "/quick-recommendation",
+                label: "Crop Advisor",
+                icon: Sprout,
+              },
+              {
+                path: "/disease-detection",
+                label: "Plant Health",
+                icon: Activity,
+              },
+              {
+                path: "/marketplace",
+                label: "Marketplace",
+                icon: ShoppingBasket,
+              },
               { path: "/my-listings", label: "My Listings", icon: Package },
-              { path: "/marketplace-sales", label: "Sales", icon: ClipboardList },
+              {
+                path: "/marketplace-sales",
+                label: "Sales",
+                icon: ClipboardList,
+              },
               { path: "/store", label: "Agri Supplies", icon: Store },
               { path: "/schemes", label: "Resources", icon: Landmark },
               { path: "/orders", label: "Store Orders", icon: ShoppingBag },
@@ -177,9 +224,11 @@ export const Navbar: React.FC = () => {
             aria-current={active ? "page" : undefined}
             className={`
               group relative flex shrink-0 items-center transition-all duration-200
-              ${mobile 
-                ? "w-full justify-start gap-3 rounded-xl border px-4 py-3 text-[13px] font-semibold" 
-                : "justify-center gap-2 rounded-[10px] border px-3 py-1.5 text-[12px] font-semibold"}
+              ${
+                mobile
+                  ? "w-full justify-start gap-3 rounded-xl border px-4 py-3 text-[13px] font-semibold"
+                  : "justify-center gap-2 rounded-[10px] border px-3 py-1.5 text-[12px] font-semibold"
+              }
               ${
                 active
                   ? "border-[#cfe2cb] bg-[#e9f2e8] text-[#205c3b]"
@@ -187,7 +236,6 @@ export const Navbar: React.FC = () => {
               }
             `}
           >
-            {/* Icon Box */}
             <span
               className={`
                 flex shrink-0 items-center justify-center rounded-md transition-colors
@@ -202,10 +250,8 @@ export const Navbar: React.FC = () => {
               <Icon size={mobile ? 18 : 16} strokeWidth={active ? 2.3 : 1.9} />
             </span>
 
-            {/* Label */}
             <span className="whitespace-nowrap">{item.label}</span>
 
-            {/* Active Underline Indicator (Desktop Only) */}
             {active && !mobile && (
               <span className="absolute bottom-1 left-3 right-3 h-[2px] rounded-full bg-[#4c9257]" />
             )}
@@ -217,9 +263,7 @@ export const Navbar: React.FC = () => {
 
   return (
     <header className="sticky top-0 z-50 w-full border-b border-[#e3eae2] bg-white/95 shadow-sm backdrop-blur-md">
-      {/* TOP NAVIGATION */}
       <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between gap-4 px-4 sm:px-6 xl:px-8">
-        
         {/* BRAND */}
         <Link
           to={dashboardPath}
@@ -232,6 +276,7 @@ export const Navbar: React.FC = () => {
               <Leaf size={11} />
             </span>
           </div>
+
           <div className="leading-tight">
             <h1 className="text-[21px] font-extrabold tracking-tight text-[#243b2b]">
               Agri<span className="text-[#438a51]">Sense</span>
@@ -245,14 +290,13 @@ export const Navbar: React.FC = () => {
         {/* DESKTOP NAVIGATION */}
         <nav
           aria-label="Main navigation"
-          className="hidden 2xl:flex flex-1 items-center justify-center gap-2 px-2 scrollbar-hide overflow-x-auto"
+          className="hidden 2xl:flex flex-1 items-center justify-center gap-2 overflow-x-auto px-2 scrollbar-hide"
         >
           {renderNavLinks()}
         </nav>
 
         {/* RIGHT ACTIONS */}
         <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-          
           {/* NOTIFICATIONS */}
           <div className="relative" ref={notificationsRef}>
             <button
@@ -288,6 +332,7 @@ export const Navbar: React.FC = () => {
                     Updates
                   </span>
                 </div>
+
                 <div className="px-5 py-9 text-center">
                   <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl bg-[#f0f5ed] text-[#65916a]">
                     <Bell size={25} />
@@ -322,6 +367,7 @@ export const Navbar: React.FC = () => {
               <div className="flex h-[35px] w-[35px] items-center justify-center rounded-lg border border-[#dcebd7] bg-[#edf5e9] text-[#205c3b]">
                 <UserIcon size={19} />
               </div>
+
               <div className="hidden max-w-[125px] text-left lg:block">
                 <p className="truncate text-[12px] font-bold text-[#344536]">
                   {displayName}
@@ -330,6 +376,7 @@ export const Navbar: React.FC = () => {
                   {roleLabel} Account
                 </p>
               </div>
+
               <ChevronDown
                 size={15}
                 className={`text-[#839083] transition-transform duration-200 ${
@@ -340,7 +387,6 @@ export const Navbar: React.FC = () => {
 
             {profileOpen && (
               <div className="absolute right-0 top-[54px] z-50 w-[270px] overflow-hidden rounded-2xl border border-[#e6ece4] bg-white shadow-2xl animate-slide-down">
-                {/* PROFILE HEADER */}
                 <div className="bg-gradient-to-br from-[#174a32] to-[#347c4b] px-5 py-5 text-white">
                   <div className="flex items-center gap-3">
                     <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/20 bg-white/15">
@@ -355,13 +401,13 @@ export const Navbar: React.FC = () => {
                       </p>
                     </div>
                   </div>
+
                   <div className="mt-4 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wider text-[#d4e8cf]">
                     <span className="h-1.5 w-1.5 rounded-full bg-[#b7e17d]" />
                     Account active
                   </div>
                 </div>
 
-                {/* PROFILE LINKS */}
                 <div className="p-2">
                   <Link
                     to="/profile"
@@ -453,7 +499,6 @@ export const Navbar: React.FC = () => {
       {mobileOpen && (
         <div className="border-t border-[#e3eae2] bg-white shadow-xl animate-slide-down 2xl:hidden">
           <div className="mx-auto max-w-7xl px-4 pb-5 pt-3 sm:px-6">
-            {/* MOBILE ACCOUNT INFORMATION */}
             <div className="mb-4 flex items-center justify-between rounded-2xl border border-[#e1ebdd] bg-gradient-to-r from-[#edf5e9] to-[#f7f8ed] p-4">
               <div className="flex min-w-0 items-center gap-3">
                 <div className="flex h-[43px] w-[43px] items-center justify-center rounded-xl border border-[#dcebd7] bg-[#edf5e9] text-[#205c3b]">
@@ -468,12 +513,12 @@ export const Navbar: React.FC = () => {
                   </p>
                 </div>
               </div>
+
               <span className="rounded-full bg-white px-2.5 py-1 text-[10px] font-bold text-[#397a4b] shadow-sm">
                 Active
               </span>
             </div>
 
-            {/* MOBILE LINKS */}
             <nav
               aria-label="Mobile navigation"
               className="grid grid-cols-1 gap-2 sm:grid-cols-2"
@@ -481,7 +526,6 @@ export const Navbar: React.FC = () => {
               {renderNavLinks(true)}
             </nav>
 
-            {/* MOBILE SETTINGS */}
             <div className="mt-4 border-t border-[#e8eee6] pt-3">
               <Link
                 to="/profile"
@@ -491,6 +535,7 @@ export const Navbar: React.FC = () => {
                 <Settings size={17} />
                 Account Settings
               </Link>
+
               <button
                 type="button"
                 onClick={handleLogout}
