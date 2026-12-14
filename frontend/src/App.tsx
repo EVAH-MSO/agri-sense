@@ -62,12 +62,13 @@ export function App() {
       <AuthProvider>
         <BrowserRouter>
           <Routes>
+            {/* PUBLIC ROUTES */}
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
 
+            {/* AUTHENTICATED APPLICATION */}
             <Route element={<ProtectedRoute />}>
               <Route element={<Layout />}>
-
                 {/* ADMIN */}
                 <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
                   <Route path="/admin-panel" element={<AdminPanelPage />} />
@@ -75,59 +76,112 @@ export function App() {
 
                 {/* MANAGER */}
                 <Route element={<ProtectedRoute allowedRoles={["manager"]} />}>
-                  <Route path="/manager-dashboard" element={<ManagerDashboardPage />} />
-                  <Route path="/manager/inventory" element={<ManagerInventoryPage />} />
+                  <Route
+                    path="/manager-dashboard"
+                    element={<ManagerDashboardPage />}
+                  />
+                  <Route
+                    path="/manager/inventory"
+                    element={<ManagerInventoryPage />}
+                  />
                   <Route path="/manager/orders" element={<OrdersPage />} />
                 </Route>
 
                 {/* AGRONOMIST */}
-                <Route element={<ProtectedRoute allowedRoles={["agronomist"]} />}>
-                  <Route path="/agronomist-dashboard" element={<AgronomistDashboardPage />} />
+                <Route
+                  element={<ProtectedRoute allowedRoles={["agronomist"]} />}
+                >
+                  <Route
+                    path="/agronomist-dashboard"
+                    element={<AgronomistDashboardPage />}
+                  />
                   <Route path="/farms" element={<FarmsPage />} />
-                  <Route path="/quick-recommendation" element={<QuickRecommendationPage />} />
-                  <Route path="/disease-detection" element={<DiseaseDetectionPage />} />
+                  <Route
+                    path="/quick-recommendation"
+                    element={<QuickRecommendationPage />}
+                  />
+                  <Route
+                    path="/disease-detection"
+                    element={<DiseaseDetectionPage />}
+                  />
                   <Route path="/report/:soilId" element={<SoilReportPage />} />
-                  <Route path="/recommendations/:soilId" element={<RecommendationPage />} />
-                  <Route path="/schemes" element={<SchemesPage />} />
+                  <Route
+                    path="/recommendations/:soilId"
+                    element={<RecommendationPage />}
+                  />
                 </Route>
 
                 {/* FARMER */}
                 <Route element={<ProtectedRoute allowedRoles={["farmer"]} />}>
                   <Route path="/dashboard" element={<DashboardPage />} />
                   <Route path="/farms" element={<FarmsPage />} />
-                  <Route path="/quick-recommendation" element={<QuickRecommendationPage />} />
-                  <Route path="/disease-detection" element={<DiseaseDetectionPage />} />
+                  <Route
+                    path="/quick-recommendation"
+                    element={<QuickRecommendationPage />}
+                  />
+                  <Route
+                    path="/disease-detection"
+                    element={<DiseaseDetectionPage />}
+                  />
                   <Route path="/report/:soilId" element={<SoilReportPage />} />
-                  <Route path="/recommendations/:soilId" element={<RecommendationPage />} />
-                  <Route path="/schemes" element={<SchemesPage />} />
+                  <Route
+                    path="/recommendations/:soilId"
+                    element={<RecommendationPage />}
+                  />
                   <Route path="/my-listings" element={<MyListingsPage />} />
-                  <Route path="/marketplace-sales" element={<MarketplaceSalesPage />} />
+                  <Route
+                    path="/marketplace-sales"
+                    element={<MarketplaceSalesPage />}
+                  />
                   <Route path="/store" element={<StorePage />} />
                   <Route path="/checkout" element={<CheckoutPage />} />
                 </Route>
 
                 {/* BUYER */}
                 <Route element={<ProtectedRoute allowedRoles={["buyer"]} />}>
-                  <Route path="/buyer-dashboard" element={<BuyerDashboardPage />} />
-                  <Route path="/marketplace-checkout" element={<MarketplaceCheckoutPage />} />
+                  <Route
+                    path="/buyer-dashboard"
+                    element={<BuyerDashboardPage />}
+                  />
+                  <Route
+                    path="/marketplace-checkout"
+                    element={<MarketplaceCheckoutPage />}
+                  />
+                </Route>
+
+                {/* SHARED AGRICULTURAL SCHEMES */}
+                <Route
+                  element={
+                    <ProtectedRoute allowedRoles={["farmer", "agronomist"]} />
+                  }
+                >
+                  <Route path="/schemes" element={<SchemesPage />} />
                 </Route>
 
                 {/* SHARED MARKETPLACE BROWSING */}
-                <Route element={<ProtectedRoute allowedRoles={["farmer", "buyer"]} />}>
+                <Route
+                  element={
+                    <ProtectedRoute allowedRoles={["farmer", "buyer"]} />
+                  }
+                >
                   <Route path="/marketplace" element={<MarketplacePage />} />
                 </Route>
 
                 {/* SEPARATE ORDER HISTORIES */}
-                <Route element={<ProtectedRoute allowedRoles={["farmer", "buyer"]} />}>
+                <Route
+                  element={
+                    <ProtectedRoute allowedRoles={["farmer", "buyer"]} />
+                  }
+                >
                   <Route path="/orders" element={<RoleAwareOrdersPage />} />
                 </Route>
 
                 {/* SHARED PROFILE */}
                 <Route path="/profile" element={<ProfilePage />} />
-
               </Route>
             </Route>
 
+            {/* UNKNOWN ROUTES */}
             <Route path="*" element={<Navigate to="/login" replace />} />
           </Routes>
         </BrowserRouter>
